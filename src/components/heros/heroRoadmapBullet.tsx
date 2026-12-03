@@ -3,13 +3,29 @@ import { type HTMLAttributes, forwardRef } from "react";
 
 export function HeroRoadmapBullet({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
 	return (
+		<section className={cn("flex flex-col gap-8", className)} {...props}>
+			{ children }
+		</section>
+	)
+}
+
+export function HeroRoadmapBulletHeader({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+	return (
+		<article className={cn("flex flex-col gap-16", className)} {...props}>
+			{ children }
+		</article>
+	)
+}
+
+export function HeroRoadmapBulletContent({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+	return (
 		<section className={cn("flex flex-col gap-16", className)} {...props}>
 			{ children }
 		</section>
 	)
 }
 
-export function HeroRoadmapBulletItem({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export function HeroRoadmapBulletContentItem({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
 	return (
 		<div className={cn("flex gap-8 items-center", className)} {...props}>
 			{ children }
@@ -17,7 +33,7 @@ export function HeroRoadmapBulletItem({children, className, ...props}: HTMLAttri
 	)
 }
 
-export const HeroRoadmapBulletItemBullet = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
+export const HeroRoadmapBulletContentItemBullet = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
 		<aside ref={ref} className={cn("flex items-center justify-center aspect-square rounded-full bg-emphasis text-background font-bold size-28", className)} {...props}>
 			{ children }
@@ -25,7 +41,7 @@ export const HeroRoadmapBulletItemBullet = forwardRef<HTMLDivElement, HTMLAttrib
 	)
 })
 
-export function HeroRoadmapBulletItemArticle({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export function HeroRoadmapBulletContentItemArticle({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
 	return (
 		<article className={cn("h-full", className)} {...props}>
 			{ children }
