@@ -1,0 +1,35 @@
+import { cn } from "@/lib/utils";
+import type { HTMLAttributes } from "react";
+
+import { HeroHelloCenterized, HeroHelloCenterizedMainTitle, HeroHelloCenterizedSecondTitle, HeroHelloCenterizedParagraph } from "@/components/heros";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+	return (
+		<HeroHelloCenterized className={cn("", className)} {...props}>
+			<Badge className="p-4 border-emphasis" variant="outline">
+				Disponível para projetos
+			</Badge>
+			<HeroHelloCenterizedMainTitle>
+				Olá, sou o <span className="text-emphasis">Luan Kaike!</span>
+			</HeroHelloCenterizedMainTitle>
+			<HeroHelloCenterizedSecondTitle className="mb-5">
+				Desenvolvedor de Sistemas
+			</HeroHelloCenterizedSecondTitle>
+			<HeroHelloCenterizedParagraph className="text-justify mb-12">
+				Técnico em Desenvolvimento de Sistemas com foco em C++, Python, Node.js, Git e SQL.  Busco oportunidade de atuação como Desenvolvedor Júnior / Estagiário para aplicar conhecimentos em desenvolvimento de software, banco de dados e versionamento, contribuindo para o desenvolvimento de soluções eficientes.
+			</HeroHelloCenterizedParagraph>
+
+			<div className="flex gap-12">
+				<Button className="p-6 rounded-full hover:bg-emphasis">
+					Veja meus Projetos
+				</Button>
+
+				<Button className="p-6 rounded-full hover:border-emphasis dark:hover:border-emphasis bg-background" variant="outline">
+					Entre em contato
+				</Button>
+			</div>
+		</HeroHelloCenterized>
+	)
+}
