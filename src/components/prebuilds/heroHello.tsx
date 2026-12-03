@@ -22,11 +22,15 @@ export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDi
 			</HeroHelloCenterizedParagraph>
 
 			<div className="flex gap-12">
-				<Button className="p-6 rounded-full hover:bg-emphasis">
+				<Button className="p-6 rounded-full hover:border-emphasis dark:hover:border-emphasis bg-background hover:-translate-y-2" variant="outline">
+					Entre em contato
+				</Button>
+
+				<Button className="p-6 rounded-full hover:bg-emphasis -translate-y-2 hover:-translate-y-4">
 					Veja meus Projetos
 				</Button>
 
-				<Button className="p-6 rounded-full hover:border-emphasis dark:hover:border-emphasis bg-background" variant="outline">
+				<Button className="p-6 rounded-full hover:border-emphasis dark:hover:border-emphasis bg-background hover:-translate-y-2" variant="outline">
 					Entre em contato
 				</Button>
 			</div>
