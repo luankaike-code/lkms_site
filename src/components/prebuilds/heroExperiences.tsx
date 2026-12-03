@@ -63,7 +63,7 @@ export function HeroExperiences({children, className, ...props}: HTMLAttributes<
 			<LineBasic border="right" className="border-emphasis" to={fistHeroRoadmapBulletContentItem} from={lastHeroRoadmapBulletContentItem}/>
 
 			<HeroRoadmapBulletHeader>
-				<TitleMain>Meus Experiências</TitleMain>
+				<TitleMain>Minhas Experiências</TitleMain>
 			</HeroRoadmapBulletHeader>
 
 			<HeroRoadmapBulletContent>
