@@ -1,9 +1,33 @@
 import { cn } from "@/lib/utils";
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, PropsWithChildren } from "react";
 
 import { HeroHelloCenterized, HeroHelloCenterizedMainTitle, HeroHelloCenterizedSecondTitle, HeroHelloCenterizedParagraph } from "@/components/heros";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { cva, type VariantProps } from "class-variance-authority";
+
+const heroHelloButtonVariants = cva(
+	"p-6 rounded-full",
+	{
+		variants: {
+			variant: {
+				main: "hover:bg-emphasis -translate-y-2 hover:-translate-y-4",
+				secondary: "hover:border-emphasis dark:hover:border-emphasis bg-background hover:-translate-y-2",
+			},
+		},
+		defaultVariants: {
+			variant: "secondary",
+		},
+	}
+)
+
+function HeroHelloButton({children, variant="secondary"}: PropsWithChildren & VariantProps<typeof heroHelloButtonVariants>) {
+	return (
+		<Button className={heroHelloButtonVariants({ variant })} variant={variant === "main"? "default" : "outline"}>
+			{children}
+		</Button>
+	)
+}
 
 export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
 	return (
@@ -22,17 +46,17 @@ export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDi
 			</HeroHelloCenterizedParagraph>
 
 			<div className="flex gap-12">
-				<Button className="p-6 rounded-full hover:border-emphasis dark:hover:border-emphasis bg-background hover:-translate-y-2" variant="outline">
+				<HeroHelloButton variant="secondary">
 					Entre em contato
-				</Button>
+				</HeroHelloButton>
 
-				<Button className="p-6 rounded-full hover:bg-emphasis -translate-y-2 hover:-translate-y-4">
+				<HeroHelloButton variant="main">
 					Veja meus Projetos
-				</Button>
+				</HeroHelloButton>
 
-				<Button className="p-6 rounded-full hover:border-emphasis dark:hover:border-emphasis bg-background hover:-translate-y-2" variant="outline">
+				<HeroHelloButton variant="secondary">
 					Entre em contato
-				</Button>
+				</HeroHelloButton>
 			</div>
 		</HeroHelloCenterized>
 	)
