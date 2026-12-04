@@ -47,7 +47,7 @@ export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDi
 
 			<div className="flex gap-12">
 				<HeroHelloButton variant="secondary">
-					Entre em contato
+					Baixe o CV
 				</HeroHelloButton>
 
 				<HeroHelloButton variant="main">
