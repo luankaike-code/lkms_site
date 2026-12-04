@@ -49,9 +49,9 @@ const data : IProjectData[] = [
 	},
 ]
 
-export function CardProject({ technologys, title, summary, img }: IProjectData) {
+export function CardProject({ technologys, title, summary, img, ...props }: IProjectData) {
 	return (
-		<Card className="pt-0">
+		<Card className="pt-0" {...props}>
 			<CardHeader className="px-0">
 				<PlaceholderImage x={700} y={350}/>
 			</CardHeader>
@@ -61,9 +61,9 @@ export function CardProject({ technologys, title, summary, img }: IProjectData) 
 				<p className="text-ring text-sm">{summary}</p>
 
 				<ul className="flex flex-wrap gap-4">
-					{technologys.map(i => 
-						<li>
-							<Badge variant="outline">{i}</Badge>
+					{technologys.map((v, i) => 
+						<li key={i}>
+							<Badge variant="outline">{v}</Badge>
 						</li>
 					)}
 				</ul>
@@ -81,7 +81,7 @@ export const HeroProjects = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEle
 			</HeroWithProductsHeader>
 
 			<HeroWithProductsContent>
-				{data.map(i => <CardProject {...i}/>)}
+				{data.map((v, i) => <CardProject key={i} {...v}/>)}
 			</HeroWithProductsContent>
 
 		</HeroWithProducts>		
