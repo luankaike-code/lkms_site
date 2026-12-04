@@ -21,9 +21,9 @@ const heroHelloButtonVariants = cva(
 	}
 )
 
-function HeroHelloButton({children, variant="secondary"}: PropsWithChildren & VariantProps<typeof heroHelloButtonVariants>) {
+export function HeroHelloButton({children, variant="secondary", ...props}: HTMLAttributes<HTMLButtonElement> & VariantProps<typeof heroHelloButtonVariants>) {
 	return (
-		<Button className={heroHelloButtonVariants({ variant })} variant={variant === "main"? "default" : "outline"}>
+		<Button className={heroHelloButtonVariants({ variant })} variant={variant === "main"? "default" : "outline"} {...props}>
 			{children}
 		</Button>
 	)
@@ -46,17 +46,7 @@ export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDi
 			</HeroHelloCenterizedParagraph>
 
 			<div className="flex gap-12">
-				<HeroHelloButton variant="secondary">
-					Baixe o CV
-				</HeroHelloButton>
-
-				<HeroHelloButton variant="main">
-					Veja meus Projetos
-				</HeroHelloButton>
-
-				<HeroHelloButton variant="secondary">
-					Entre em contato
-				</HeroHelloButton>
+				{ children }
 			</div>
 		</HeroHelloCenterized>
 	)
