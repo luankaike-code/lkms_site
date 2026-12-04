@@ -68,7 +68,7 @@ export const HeroExperiences = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDiv
 
 			<HeroRoadmapBulletContent>
 				{data.map((v, i) => 
-					<HeroExperiencesItem {...v} ref={
+					<HeroExperiencesItem key={i} {...v} ref={
 						i === 0? fistHeroRoadmapBulletContentItem : 
 							i === data.length-1? lastHeroRoadmapBulletContentItem : 
 								undefined}/>
