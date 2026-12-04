@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { HTMLAttributes, PropsWithChildren } from "react";
+import type { HTMLAttributes } from "react";
 
 import { HeroHelloCenterized, HeroHelloCenterizedMainTitle, HeroHelloCenterizedSecondTitle, HeroHelloCenterizedParagraph } from "@/components/heros";
 import { Button } from "@/components/ui/button";
