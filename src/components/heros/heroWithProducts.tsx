@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils";
-import type { HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
-export function HeroWithProducts({children, className, ...props} : HTMLAttributes<HTMLDivElement>) {
+export const HeroWithProducts = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<section className={cn("flex flex-col gap-8", className)} {...props}>
+		<section ref={ref} className={cn("flex flex-col gap-8", className)} {...props}>
 			{children}
 		</section>
 	)
-}
+})
 
 export function HeroWithProductsHeader({children, className, ...props} : HTMLAttributes<HTMLDivElement>) {
 	return (

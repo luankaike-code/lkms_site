@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils";
-import type { HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
-export function HeroHelloCenterized({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export const HeroHelloCenterized = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
 		<section className={cn("flex flex-col items-center justify-center self-center gap-4", className)} {...props}>
 			{children}
 		</section>
 	)
-}
+})
 
 export function HeroHelloCenterizedMainTitle({children, className, ...props}: HTMLAttributes<HTMLHeadingElement>) {
 	return (
