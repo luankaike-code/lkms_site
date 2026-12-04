@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { type HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { HeroWithProducts, HeroWithProductsContent, HeroWithProductsHeader } from "../heros";
@@ -73,10 +73,9 @@ export function CardProject({ technologys, title, summary, img }: IProjectData) 
 	)
 }
 
-export function HeroProjects({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
-
+export const HeroProjects = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<HeroWithProducts className={cn("", className)} {...props}>
+		<HeroWithProducts ref={ref} className={cn("", className)} {...props}>
 			<HeroWithProductsHeader>
 				<TitleMain className="text-right">Meus Projetos</TitleMain>
 			</HeroWithProductsHeader>
@@ -87,4 +86,4 @@ export function HeroProjects({children, className, ...props}: HTMLAttributes<HTM
 
 		</HeroWithProducts>		
 	)
-}
+})

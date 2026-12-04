@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { useRef, type HTMLAttributes } from "react";
+import { forwardRef, useRef, type HTMLAttributes } from "react";
 
 import { HeroRoadmapBullet, HeroRoadmapBulletContent, HeroRoadmapBulletHeader, HeroRoadmapBulletContentItem, HeroRoadmapBulletContentItemArticle, HeroRoadmapBulletContentItemBullet } from "../heros";
 import { Card, CardContent } from "../ui/card";
@@ -53,12 +53,12 @@ export function HeroExperiencesItem({year, description, ref}: IHeroExperiencesIt
 	)
 }
 
-export function HeroExperiences({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export const HeroExperiences = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	const fistHeroRoadmapBulletContentItem = useRef<HTMLDivElement>(null)
 	const lastHeroRoadmapBulletContentItem = useRef<HTMLDivElement>(null)
 
 	return (
-		<HeroRoadmapBullet className={cn("", className)} {...props}>
+		<HeroRoadmapBullet ref={ref} className={cn("", className)} {...props}>
 
 			<LineBasic border="right" className="border-emphasis" to={fistHeroRoadmapBulletContentItem} from={lastHeroRoadmapBulletContentItem}/>
 
@@ -76,4 +76,4 @@ export function HeroExperiences({children, className, ...props}: HTMLAttributes<
 			</HeroRoadmapBulletContent>
 		</HeroRoadmapBullet>		
 	)
-}
+})

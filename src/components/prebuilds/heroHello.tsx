@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
 import { HeroHelloCenterized, HeroHelloCenterizedMainTitle, HeroHelloCenterizedSecondTitle, HeroHelloCenterizedParagraph } from "@/components/heros";
 import { Button } from "@/components/ui/button";
@@ -29,9 +29,9 @@ export function HeroHelloButton({children, variant="secondary", ...props}: HTMLA
 	)
 }
 
-export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export const HeroHello = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<HeroHelloCenterized className={cn("", className)} {...props}>
+		<HeroHelloCenterized ref={ref} className={cn("", className)} {...props}>
 			<Badge className="p-4 border-emphasis" variant="outline">
 				Disponível para projetos
 			</Badge>
@@ -50,4 +50,4 @@ export function HeroHello({children, className, ...props}: HTMLAttributes<HTMLDi
 			</div>
 		</HeroHelloCenterized>
 	)
-}
+})
