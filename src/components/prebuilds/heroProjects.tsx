@@ -60,7 +60,7 @@ export function CardProject({ technologys, title, summary, img }: IProjectData) 
 				<h1 className="text-xl font-bold">{title}</h1>
 				<p className="text-ring text-sm">{summary}</p>
 
-				<ul className="flex gap-4">
+				<ul className="flex flex-wrap gap-4">
 					{technologys.map(i => 
 						<li>
 							<Badge variant="outline">{i}</Badge>
