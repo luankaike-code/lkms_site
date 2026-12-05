@@ -6,11 +6,14 @@ import { Controller, useForm } from "react-hook-form"
 
 import { TitleMain } from "./titleMain"
 import { HeroWithAside, HeroWithAsideContent, HeroWithAsideContentMain, HeroWithAsideContentSecond, HeroWithAsideHeader } from "../heros"
-import { PlaceholderImage } from "../placeholders"
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Field, FieldError, FieldGroup, FieldLabel } from "../ui/field"
 import { Input } from "../ui/input"
 import { InputGroup, InputGroupTextarea } from "../ui/input-group"
 import { Button } from "../ui/button"
+import { Mail } from "lucide-react"
+import { LinkBasic } from "../link"
+import { LineBasic } from "../lines"
 
 
 const formSchema = z.object({
@@ -38,7 +41,6 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
   })
 
 	function onSubmit(data: z.infer<typeof formSchema>) {
-
 	}
 
 	return (
@@ -50,7 +52,7 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 			</HeroWithAsideHeader>
 
 			<HeroWithAsideContent>
-				<HeroWithAsideContentMain className="gap-4">
+				<HeroWithAsideContentMain className="gap-4 w-1/2">
 					<h1 className="font-bold text-xl">
 						Me envie uma mensagem
 					</h1>
@@ -126,8 +128,34 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
           </Button>
 				</HeroWithAsideContentMain>
 
-				<HeroWithAsideContentSecond>
-					<PlaceholderImage x={400} y={400} />
+				<HeroWithAsideContentSecond className="gap-4 w-1/2 justify-between px-12">
+					<p>
+						Estou sempre aberto a novas oportunidades e desafios na área de desenvolvimento. Seja para construir uma aplicação do zero, otimizar um sistema existente ou integrar sua equipe, será um prazer conversar sobre como posso ajudar no seu projeto.
+					</p>
+
+					<section className="flex flex-col gap-2 self-end">
+						<h1 className="font-bold">
+							Outros meios de contato
+						</h1>
+
+						<ul className="flex h-fit gap-4">
+							<li className="flex h-fit">
+								<LinkBasic hover="invert" href="https://github.com/luankaike-code">
+									<FaGithub className="size-8" />
+								</LinkBasic>
+							</li>
+							<li className="flex h-fit">
+								<LinkBasic hover="invert" href="https://github.com/luankaike-code">
+									<Mail className="size-8" />
+								</LinkBasic>
+							</li>
+							<li className="flex h-fit">
+								<LinkBasic hover="invert" href="https://github.com/luankaike-code">
+									<FaLinkedin className="size-8" />
+								</LinkBasic>
+							</li>
+						</ul>
+					</section>
 				</HeroWithAsideContentSecond>
 			</HeroWithAsideContent>
 		</HeroWithAside>
