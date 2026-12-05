@@ -116,7 +116,7 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 													<InputGroupTextarea
 														{...field}
 														id="form-contact-message"
-														placeholder="Tenho interesse em chamar-lo para participar de um projeto..."
+														placeholder="Tenho interesse em chamá-lo para participar de um projeto..."
 														className="min-h-24 resize-none"
 														aria-invalid={fieldState.invalid}
 													/>
