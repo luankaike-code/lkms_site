@@ -11,9 +11,10 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "../ui/field"
 import { Input } from "../ui/input"
 import { InputGroup, InputGroupTextarea } from "../ui/input-group"
 import { Button } from "../ui/button"
-import { Mail } from "lucide-react"
+import { Mail, Send } from "lucide-react"
 import { LinkBasic } from "../link"
 import { LineBasic } from "../lines"
+import { Card, CardContent, CardFooter, CardHeader } from "../ui/card"
 
 
 const formSchema = z.object({
@@ -52,80 +53,88 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 			</HeroWithAsideHeader>
 
 			<HeroWithAsideContent>
-				<HeroWithAsideContentMain className="gap-4 w-1/2">
-					<h1 className="font-bold text-xl">
-						Me envie uma mensagem
-					</h1>
-					<form id="form-contact" onSubmit={form.handleSubmit(onSubmit)}>
-						<FieldGroup>
-							<Controller
-								name="name"
-								control={form.control}
-								render={({ field, fieldState }) => (
-									<Field data-invalid={fieldState.invalid}>
-										<FieldLabel htmlFor="form-contact-name">
-											Nome
-										</FieldLabel>
-										<Input
-											{...field}
-											id="form-contact-name"
-											aria-invalid={fieldState.invalid}
-											placeholder="meu nome"
-										/>
-										{fieldState.invalid && (
-											<FieldError errors={[fieldState.error]} />
+				<HeroWithAsideContentMain className="w-1/2">
+					<Card>
+						<CardHeader>
+							<h1 className="font-bold text-xl">
+								Me envie uma mensagem
+							</h1>
+						</CardHeader>
+						
+						<CardContent className="flex flex-col gap-4">
+							<form id="form-contact" onSubmit={form.handleSubmit(onSubmit)}>
+								<FieldGroup>
+									<Controller
+										name="name"
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<Field data-invalid={fieldState.invalid}>
+												<FieldLabel htmlFor="form-contact-name">
+													Nome
+												</FieldLabel>
+												<Input
+													{...field}
+													id="form-contact-name"
+													aria-invalid={fieldState.invalid}
+													placeholder="meu nome"
+												/>
+												{fieldState.invalid && (
+													<FieldError errors={[fieldState.error]} />
+												)}
+											</Field>
 										)}
-									</Field>
-								)}
-							/>
-							<Controller
-								name="email"
-								control={form.control}
-								render={({ field, fieldState }) => (
-									<Field data-invalid={fieldState.invalid}>
-										<FieldLabel htmlFor="form-contact-email">
-											Email
-										</FieldLabel>
-										<Input
-											{...field}
-											id="form-contact-email"
-											aria-invalid={fieldState.invalid}
-											placeholder="contato@meuemail.com"
-										/>
-										{fieldState.invalid && (
-											<FieldError errors={[fieldState.error]} />
+									/>
+									<Controller
+										name="email"
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<Field data-invalid={fieldState.invalid}>
+												<FieldLabel htmlFor="form-contact-email">
+													Email
+												</FieldLabel>
+												<Input
+													{...field}
+													id="form-contact-email"
+													aria-invalid={fieldState.invalid}
+													placeholder="contato@meuemail.com"
+												/>
+												{fieldState.invalid && (
+													<FieldError errors={[fieldState.error]} />
+												)}
+											</Field>
 										)}
-									</Field>
-								)}
-							/>
-							<Controller
-								name="message"
-								control={form.control}
-								render={({ field, fieldState }) => (
-									<Field data-invalid={fieldState.invalid}>
-										<FieldLabel htmlFor="form-contact-message">
-											Mensagem
-										</FieldLabel>
-										<InputGroup>
-											<InputGroupTextarea
-												{...field}
-												id="form-contact-message"
-												placeholder="Tenho interesse em chamar-lo para participar de um projeto..."
-												className="min-h-24 resize-none"
-												aria-invalid={fieldState.invalid}
-											/>
-										</InputGroup>
-										{fieldState.invalid && (
-											<FieldError errors={[fieldState.error]} />
+									/>
+									<Controller
+										name="message"
+										control={form.control}
+										render={({ field, fieldState }) => (
+											<Field data-invalid={fieldState.invalid}>
+												<FieldLabel htmlFor="form-contact-message">
+													Mensagem
+												</FieldLabel>
+												<InputGroup>
+													<InputGroupTextarea
+														{...field}
+														id="form-contact-message"
+														placeholder="Tenho interesse em chamar-lo para participar de um projeto..."
+														className="min-h-24 resize-none"
+														aria-invalid={fieldState.invalid}
+													/>
+												</InputGroup>
+												{fieldState.invalid && (
+													<FieldError errors={[fieldState.error]} />
+												)}
+											</Field>
 										)}
-									</Field>
-								)}
-							/>
-						</FieldGroup>
-					</form>
-					<Button type="submit" form="form-contact">
-            Enviar
-          </Button>
+									/>
+								</FieldGroup>
+							</form>
+
+							<Button className="font-bold bg-emphasis hover:bg-foreground w-full" type="submit" form="form-contact">
+								Enviar <Send />
+							</Button>
+						</CardContent>
+					</Card>
 				</HeroWithAsideContentMain>
 
 				<HeroWithAsideContentSecond className="gap-4 w-1/2 justify-between px-12">
