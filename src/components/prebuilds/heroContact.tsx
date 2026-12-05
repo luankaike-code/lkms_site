@@ -49,7 +49,6 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 	return (
 		<HeroWithAside ref={ref} className={cn("", className)} {...props}>
 			<HeroWithAsideHeader className="items-center gap-2">
-				<CurrentStatusBadge />
 				<TitleMain className="text-center">
 					Contato
 				</TitleMain>
@@ -140,30 +139,34 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 					</Card>
 				</HeroWithAsideContentMain>
 
-				<HeroWithAsideContentSecond className="gap-4 w-1/2 justify-between px-12">
-					<p>
-						Estou sempre aberto a novas oportunidades e desafios na área de desenvolvimento. Seja para construir uma aplicação do zero, otimizar um sistema existente ou integrar sua equipe, será um prazer conversar sobre como posso ajudar no seu projeto.
-					</p>
+				<HeroWithAsideContentSecond className="w-1/2 px-12 justify-between">
+					<section className="flex flex-col gap-4">
+						<CurrentStatusBadge className="self-center" />
 
-					<section className="flex flex-col gap-2 self-end">
+						<p>
+							Estou sempre aberto a novas oportunidades e desafios na área de desenvolvimento. Seja para construir uma aplicação do zero, otimizar um sistema existente ou integrar sua equipe, será um prazer conversar sobre como posso ajudar no seu projeto.
+						</p>
+					</section>
+					
+					<section className="flex flex-col gap-2 justify-self-end">
 						<h1 className="font-bold">
 							Outros meios de contato
 						</h1>
 
-						<ul className="flex h-fit gap-4">
+						<ul className="flex flex-col h-fit gap-4">
 							<li className="flex h-fit">
 								<LinkBasic hover="invert" href="https://github.com/luankaike-code">
-									<FaGithub className="size-8" />
+									<FaGithub className="size-8" /> luankaike-code
 								</LinkBasic>
 							</li>
 							<li className="flex h-fit">
 								<LinkBasic hover="invert" href="https://github.com/luankaike-code">
-									<Mail className="size-8" />
+									<Mail className="size-8" /> contato@luankaikecode.com.br
 								</LinkBasic>
 							</li>
 							<li className="flex h-fit">
 								<LinkBasic hover="invert" href="https://github.com/luankaike-code">
-									<FaLinkedin className="size-8" />
+									<FaLinkedin className="size-8" /> Luan Kaike
 								</LinkBasic>
 							</li>
 						</ul>
