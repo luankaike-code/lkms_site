@@ -11,7 +11,7 @@ export const HeroWithAside = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEl
 
 export const HeroWithAsideHeader = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<section ref={ref} className={cn("flex gap-8 w-full", className)} {...props}>
+		<section ref={ref} className={cn("flex flex-col w-full", className)} {...props}>
 			{children}
 		</section>
 	)
