@@ -1,26 +1,42 @@
 import { cn } from "@/lib/utils";
-import type { HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 
-export function HeroWithAside({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export const HeroWithAside = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<section className={cn("flex flex-col md:flex-row gap-8 w-full justify-between", className)} {...props}>
+		<section ref={ref} className={cn("flex flex-col gap-8 w-full", className)} {...props}>
 			{children}
 		</section>
 	)
-}
+})
 
-export function HeroWithAsideMainContent({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export const HeroWithAsideHeader = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<article className={cn("self-center max-w-lg", className)} {...props}>
+		<section ref={ref} className={cn("flex gap-8 w-full", className)} {...props}>
+			{children}
+		</section>
+	)
+})
+
+export const HeroWithAsideContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
+	return (
+		<section ref={ref} className={cn("flex flex-col md:flex-row gap-8 w-full justify-between", className)} {...props}>
+			{children}
+		</section>
+	)
+})
+
+export const HeroWithAsideContentMain = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
+	return (
+		<article ref={ref} className={cn("self-center max-w-lg", className)} {...props}>
 			{children}
 		</article>
 	)
-}
+})
 
-export function HeroWithAsideSecondContent({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
+export const HeroWithAsideContentSecond = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<aside className={cn("self-center", className)} {...props}>
+		<aside ref={ref} className={cn("self-center", className)} {...props}>
 			{children}
 		</aside>
 	)
-}
+})
