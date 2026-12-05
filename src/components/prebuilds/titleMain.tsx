@@ -7,7 +7,7 @@ import { LineBasic } from "../lines";
 export function TitleMain({children, className, ...props}: HTMLAttributes<HTMLDivElement>) {
 
 	return (
-		<div className={cn("", className)}>
+		<div className={cn("w-full", className)}>
 			<h1 className="text-6xl font-black" {...props}>
 			{children}
 			</h1>
