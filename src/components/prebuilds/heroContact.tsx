@@ -15,6 +15,8 @@ import { Mail, Send } from "lucide-react"
 import { LinkBasic } from "../link"
 import { LineBasic } from "../lines"
 import { Card, CardContent, CardFooter, CardHeader } from "../ui/card"
+import { Badge } from "../ui/badge"
+import { CurrentStatusBadge } from "./currentStatusBadge"
 
 
 const formSchema = z.object({
@@ -46,7 +48,8 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 
 	return (
 		<HeroWithAside ref={ref} className={cn("", className)} {...props}>
-			<HeroWithAsideHeader>
+			<HeroWithAsideHeader className="items-center gap-2">
+				<CurrentStatusBadge />
 				<TitleMain className="text-center">
 					Contato
 				</TitleMain>

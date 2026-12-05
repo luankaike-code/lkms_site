@@ -5,6 +5,7 @@ import { HeroHelloCenterized, HeroHelloCenterizedMainTitle, HeroHelloCenterizedS
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cva, type VariantProps } from "class-variance-authority";
+import { CurrentStatusBadge } from "./currentStatusBadge";
 
 const heroHelloButtonVariants = cva(
 	"p-6 rounded-full",
@@ -32,9 +33,7 @@ export function HeroHelloButton({children, variant="secondary", ...props}: HTMLA
 export const HeroHello = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
 		<HeroHelloCenterized ref={ref} className={cn("", className)} {...props}>
-			<Badge className="p-4 border-emphasis" variant="outline">
-				Disponível para projetos
-			</Badge>
+			<CurrentStatusBadge />
 			<HeroHelloCenterizedMainTitle>
 				Olá, sou o <span className="text-emphasis">Luan Kaike!</span>
 			</HeroHelloCenterizedMainTitle>
