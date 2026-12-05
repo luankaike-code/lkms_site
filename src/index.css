@@ -88,7 +88,7 @@
 }
 
 .dark {
-	--emphasis: oklch(62.708% 0.26658 318.297);
+	--emphasis: oklch(0.77 0.16 72);
 
 	--background: oklch(0.145 0 0);
 	--foreground: oklch(0.985 0 0);
