@@ -1,5 +1,6 @@
 import { MainBase } from '@/components/mains';
-import { HeroContact, HeroHello, HeroHelloButton, HeroProjects } from './prebuilds';
+import { HeroContact } from '@/components/prebuilds';
+import { HeroHello, HeroHelloButton, HeroProjects } from './prebuilds';
 
 import { useRef } from 'react';
 import { useScroll } from '@/hooks';
@@ -28,7 +29,7 @@ export function Home() {
 
 			<HeroProjects ref={heroProjects} />
 
-			<HeroContact ref={heroContact} />
+			<HeroContact ref={heroContact} id="contact" />
 		</MainBase>
 	)
 }
