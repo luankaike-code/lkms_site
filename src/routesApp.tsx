@@ -4,20 +4,8 @@ import { Home } from './pages';
 import { Outlet } from "react-router";
 import { PlaceholderImage } from './components/placeholders';
 import { LinkBasic } from './components/link';
-import { FooterBaseMainContent, FooterBaseMainContentSection, FooterBaseMainContentSectionItem, FooterBaseMainContentSectionTitle, FooterBase, FooterBaseMain, FooterBaseCopyright, FooterBaseMainIcon } from './components/footers';
-
-function FTSection() {
-	return (
-		<FooterBaseMainContentSection>
-			<FooterBaseMainContentSectionTitle>Title1</FooterBaseMainContentSectionTitle>
-			<FooterBaseMainContentSectionItem>item1</FooterBaseMainContentSectionItem>
-			<FooterBaseMainContentSectionItem>item2</FooterBaseMainContentSectionItem>
-			<FooterBaseMainContentSectionItem>item3</FooterBaseMainContentSectionItem>
-			<FooterBaseMainContentSectionItem>item4</FooterBaseMainContentSectionItem>
-			<FooterBaseMainContentSectionItem>item5</FooterBaseMainContentSectionItem>
-		</FooterBaseMainContentSection>
-	)
-}
+import { FooterBase, FooterBaseCopyright } from './components/footers';
+import { FileText, House, Lightbulb, MessageSquareText, Phone } from 'lucide-react';
 
 function Wrapper() {
 	return (
@@ -27,25 +15,15 @@ function Wrapper() {
 					<PlaceholderImage x={32} y={32} />
 				</HeaderBaseIcon>
 				<HeaderBaseContent>
-					{Array.from({length: 5}).map(_ =>
-						<LinkBasic href="/">Lorem </LinkBasic>
-					)}
+					<LinkBasic href="/" hover="invert"> <House /> Home</LinkBasic>
+					<LinkBasic href="/contact" hover="invert"> <Phone /> Contato</LinkBasic>
+					<LinkBasic href="/blog" hover="invert"> <MessageSquareText /> Blog</LinkBasic>
+					<LinkBasic href="/experiencias" hover="invert"> <Lightbulb /> Experiencias</LinkBasic>
+					<LinkBasic href="" hover="invert"> <FileText /> CV</LinkBasic>
 				</HeaderBaseContent>
 			</HeaderBase>
 			<Outlet />
-			<FooterBase>
-				<FooterBaseMain>
-					<FooterBaseMainIcon>
-						<PlaceholderImage x={200} y={200} />
-					</FooterBaseMainIcon>
-					<FooterBaseMainContent>
-						<FTSection />
-						<FTSection />
-						<FTSection />
-						<FTSection />
-						<FTSection />
-					</FooterBaseMainContent>
-				</FooterBaseMain>
+			<FooterBase className="border-0">
 				<FooterBaseCopyright>
 					© 2026 Luan Mack. All rights reserved.
 				</FooterBaseCopyright>
@@ -60,6 +38,9 @@ export function RoutesApp() {
       <Routes>
         <Route element={<Wrapper />}>
 					<Route path="/" element={<Home />} />
+					<Route path="/blog" element={<h1>blog</h1>} />
+					<Route path="/experiencias" element={<h1>experiencias</h1>} />
+					<Route path="/contact" element={<h1>contact</h1>} />
 				</Route>
       </Routes>
     </BrowserRouter>
