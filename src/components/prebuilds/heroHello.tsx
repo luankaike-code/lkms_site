@@ -40,7 +40,7 @@ export const HeroHello = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElemen
 			<HeroHelloCenterizedSecondTitle className="mb-5">
 				Desenvolvedor de Sistemas
 			</HeroHelloCenterizedSecondTitle>
-			<HeroHelloCenterizedParagraph className="text-justify mb-12">
+			<HeroHelloCenterizedParagraph className="text-justify mb-12 max-w-3xl">
 				Técnico em Desenvolvimento de Sistemas com foco em C++, Python, Node.js, Git e SQL.  Busco oportunidade de atuação como Desenvolvedor Júnior / Estagiário para aplicar conhecimentos em desenvolvimento de software, banco de dados e versionamento, contribuindo para o desenvolvimento de soluções eficientes.
 			</HeroHelloCenterizedParagraph>
 
