@@ -1,6 +1,3 @@
-export { HeroHello, HeroHelloButton } from "./heroHello"
 export { HeroExperiences } from "./heroExperiences"
-export { HeroProjects } from "./heroProjects"
-export { TitleMain } from "./titleMain"
-export { HeroContact } from "./heroContact"
 export { CurrentStatusBadge } from "./currentStatusBadge"
+export { TitleMain } from "./titleMain"
