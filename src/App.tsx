@@ -25,8 +25,6 @@ export function App() {
 				</HeroHelloButton>
 			</HeroHello>
 
-			<HeroExperiences />
-
 			<HeroProjects ref={heroProjects} />
 
 			<HeroContact ref={heroContact} />
