@@ -3,7 +3,7 @@ import { forwardRef, type HTMLAttributes } from "react";
 
 export const HeroHelloCenterized = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<section className={cn("flex flex-col items-center justify-center gap-4", className)} {...props}>
+		<section ref={ref} className={cn("flex flex-col items-center justify-center gap-4", className)} {...props}>
 			{children}
 		</section>
 	)
