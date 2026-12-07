@@ -3,7 +3,7 @@ import { useCallback, type PropsWithChildren } from "react";
 import { Button } from "../ui/button";
 import { useLink } from "@/hooks";
 import { useLocation } from "react-router-dom";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 
 const LinkBasicVariants = cva(
 	"",
