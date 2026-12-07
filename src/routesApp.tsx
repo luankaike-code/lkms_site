@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HeaderBase, HeaderBaseContent, HeaderBaseIcon } from './components/headers';
-import { App } from './App';
+import { Home } from './pages';
 import { Outlet } from "react-router";
 import { PlaceholderImage } from './components/placeholders';
 import { LinkBasic } from './components/link';
@@ -59,7 +59,7 @@ export function RoutesApp() {
 		<BrowserRouter>
       <Routes>
         <Route element={<Wrapper />}>
-					<Route path="/" element={<App />} />
+					<Route path="/" element={<Home />} />
 				</Route>
       </Routes>
     </BrowserRouter>
