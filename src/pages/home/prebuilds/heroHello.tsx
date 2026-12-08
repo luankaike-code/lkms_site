@@ -11,7 +11,7 @@ const heroHelloButtonVariants = cva(
 	{
 		variants: {
 			variant: {
-				main: "hover:bg-emphasis -translate-y-2 hover:-translate-y-4",
+				main: "hover:bg-emphasis md:-translate-y-2 hover:-translate-y-4",
 				secondary: "hover:border-emphasis dark:hover:border-emphasis bg-background hover:-translate-y-2",
 			},
 		},
@@ -43,7 +43,7 @@ export const HeroHello = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElemen
 				Técnico em Desenvolvimento de Sistemas com foco em C++, Python, Node.js, Git e SQL.  Busco oportunidade de atuação como Desenvolvedor Júnior / Estagiário para aplicar conhecimentos em desenvolvimento de software, banco de dados e versionamento, contribuindo para o desenvolvimento de soluções eficientes.
 			</HeroHelloCenterizedParagraph>
 
-			<div className="flex gap-12">
+			<div className="flex flex-col md:flex-row gap-12">
 				{ children }
 			</div>
 		</HeroHelloCenterized>
