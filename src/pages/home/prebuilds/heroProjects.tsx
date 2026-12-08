@@ -77,7 +77,7 @@ export const HeroProjects = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEle
 	return (
 		<HeroWithProducts ref={ref} className={cn("", className)} {...props}>
 			<HeroWithProductsHeader>
-				<TitleMain className="text-right">Meus Projetos</TitleMain>
+				<TitleMain>Meus Projetos</TitleMain>
 			</HeroWithProductsHeader>
 
 			<HeroWithProductsContent>
