@@ -1,0 +1,1 @@
+export { PostCardConstructor } from "./postCardConstructor"
