@@ -53,7 +53,7 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 			</HeroWithAsideHeader>
 
 			<HeroWithAsideContent>
-				<HeroWithAsideContentMain className="w-1/2">
+				<HeroWithAsideContentMain>
 					<Card>
 						<CardHeader>
 							<h1 className="font-bold text-xl">
@@ -137,10 +137,9 @@ export const HeroContact = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElem
 					</Card>
 				</HeroWithAsideContentMain>
 
-				<HeroWithAsideContentSecond className="w-1/2 px-12 justify-between">
+				<HeroWithAsideContentSecond className="px-6 md:px-12 justify-between">
 					<section className="flex flex-col gap-4">
 						<CurrentStatusBadge className="self-center" />
-
 						<p>
 							Estou sempre aberto a novas oportunidades e desafios na área de desenvolvimento. Seja para construir uma aplicação do zero, otimizar um sistema existente ou integrar sua equipe, será um prazer conversar sobre como posso ajudar no seu projeto.
 						</p>
