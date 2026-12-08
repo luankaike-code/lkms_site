@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Contact, Home } from './pages';
+import { Blog, Contact, Home } from './pages';
 import { Wrapper } from './components/prebuilds';
 
 export function RoutesApp() {
@@ -8,7 +8,7 @@ export function RoutesApp() {
       <Routes>
         <Route element={<Wrapper />}>
 					<Route path="/" element={<Home />} />
-					<Route path="/blog" element={<h1>blog</h1>} />
+					<Route path="/blog" element={<Blog />} />
 					<Route path="/experiencias" element={<h1>experiencias</h1>} />
 					<Route path="/contact" element={<Contact />} />
 				</Route>
