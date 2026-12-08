@@ -1,5 +1,4 @@
-import { MainBase } from '@/components/mains';
-import { HeroContact } from '@/components/prebuilds';
+import { HeroContact, MainDefault } from '@/components/prebuilds';
 import { HeroHello, HeroHelloButton, HeroProjects } from './prebuilds';
 
 import { useRef } from 'react';
@@ -12,7 +11,7 @@ export function Home() {
 	const { scrollToElement } = useScroll()
 
 	return (
-		<MainBase className="gap-40 px-20 my-40 md:px-20">
+		<MainDefault>
 			<HeroHello>
 				<HeroHelloButton variant="secondary" onClick={() => console.log("DOWNLOAD CV")}>
 					Baixe o CV
@@ -30,6 +29,6 @@ export function Home() {
 			<HeroProjects ref={heroProjects} />
 
 			<HeroContact ref={heroContact} id="contact" />
-		</MainBase>
+		</MainDefault>
 	)
 }
