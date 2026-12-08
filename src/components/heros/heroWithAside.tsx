@@ -35,7 +35,7 @@ export const HeroWithAsideContentMain = forwardRef<HTMLDivElement, HTMLAttribute
 
 export const HeroWithAsideContentSecond = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(({children, className, ...props}, ref) => {
 	return (
-		<aside ref={ref} className={cn("flex flex-col", className)} {...props}>
+		<aside ref={ref} className={cn("self-center flex flex-col", className)} {...props}>
 			{children}
 		</aside>
 	)
